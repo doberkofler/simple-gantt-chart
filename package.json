@@ -1,6 +1,6 @@
 {
 	"name": "simple-gantt-chart",
-	"version": "0.0.5",
+	"version": "0.0.6",
 	"description": "Lightweight vanilla JavaScript library for displaying projects as Gantt charts.",
 	"keywords": [
 		"chart",
