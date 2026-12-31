@@ -1,23 +1,20 @@
 {
-  "name": "simple-gantt-chart-example",
-  "version": "1.0.0",
-  "description": "Simple Gantt Chart Example",
-  "main": "index.html",
-  "scripts": {
-    "build": "webpack --mode=production",
-    "postinstall": "npm run build"
-  },
-  "author": "",
-  "license": "MIT",
-  "dependencies": {
-    "simple-gantt-chart": "^0.0.5"
-  },
-  "devDependencies": {
-    "terser-webpack-plugin": "^2.3.5",
-    "ts-loader": "^6.2.2",
-    "tslib": "^1.11.1",
-    "typescript": "^3.8.3",
-    "webpack": "^4.42.1",
-    "webpack-cli": "^3.3.11"
-  }
+	"name": "simple-gantt-chart-example",
+	"version": "1.0.0",
+	"private": true,
+	"description": "Simple Gantt Chart Example",
+	"license": "MIT",
+	"type": "module",
+	"scripts": {
+		"build": "vite build",
+		"dev": "vite",
+		"preview": "vite preview"
+	},
+	"dependencies": {
+		"simple-gantt-chart": "0.0.5"
+	},
+	"devDependencies": {
+		"typescript": "7.1.2",
+		"vite": "8.4.6"
+	}
 }

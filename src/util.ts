@@ -1,3 +1,7 @@
-export function hasDuplicates(array: Array<string|number>): boolean {
-	return new Set(array).size !== array.length;
-}
+/**
+ * Does the array contain duplicate values.
+ *
+ * @param array - The values to check.
+ * @returns true when a value occurs more than once.
+ */
+export const hasDuplicates = (array: (string | number)[]): boolean => new Set(array).size !== array.length;

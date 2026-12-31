@@ -1,6 +1,32 @@
 {
-  "extends": "./tsconfig_base",
-  "include": [
-    "./src"
-  ]
+	"compilerOptions": {
+		"target": "ES2024",
+		"lib": ["ES2024", "DOM", "DOM.Iterable"],
+		"module": "Preserve",
+		"moduleResolution": "Bundler",
+		"types": ["node"],
+		"esModuleInterop": true,
+		"resolveJsonModule": true,
+		"verbatimModuleSyntax": true,
+		"isolatedModules": true,
+		"allowImportingTsExtensions": true,
+		"noEmit": true,
+
+		"strict": true,
+		"noUnusedLocals": true,
+		"noUnusedParameters": true,
+		"noImplicitReturns": true,
+		"noFallthroughCasesInSwitch": true,
+		"noUncheckedIndexedAccess": true,
+		"noImplicitOverride": true,
+		"noPropertyAccessFromIndexSignature": true,
+		"exactOptionalPropertyTypes": true,
+		"allowUnreachableCode": false,
+		"allowUnusedLabels": false,
+		"forceConsistentCasingInFileNames": true,
+
+		"skipLibCheck": true
+	},
+	"include": ["src/**/*.ts", "oxc.config.ts", "oxlint.config.ts", "oxfmt.config.ts", "knip.config.ts", "vitest.config.ts", "tsdown.config.ts"],
+	"exclude": ["src/__tests__/**"]
 }

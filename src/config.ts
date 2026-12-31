@@ -1,22 +1,58 @@
+import {endOfMonth, startOfMonth} from 'date-fns';
 import {v4 as uuid} from 'uuid';
-import startOfMonth from 'date-fns/startOfMonth';
-import endOfMonth from 'date-fns/endOfMonth';
-import {getDateWitoutTime} from './date';
-import {ScaleType} from './scale';
-import {headerColumnType, optionsType, callbackTaskClickType} from './index';
-import {internalTaskType, linkType} from './internalTypes';
+import {getDateWitoutTime} from './date.js';
+import {type internalTaskType, type linkType} from './internalTypes.js';
+import {type callbackTaskClickType, type headerColumnType, type optionsType} from './publicTypes.js';
+import {type scaleType, ScaleType} from './scale.js';
+
+const getDefaultTreeColumns = (): headerColumnType[] => [
+	{
+		id: 'text',
+		title: 'Tasks',
+	},
+	{
+		id: 'days',
+		title: 'Days',
+		width: 60,
+	},
+];
+
+const getColumns = (columns: headerColumnType[]): headerColumnType[] => {
+	if (!Array.isArray(columns)) {
+		throw new TypeError('The option "columns" must be an array');
+	}
+
+	const columnIds: string[] = [];
+	const newColumns = columns.map((column) => {
+		if (columnIds.includes(column.id)) {
+			throw new TypeError(`The option columns uses the id "${column.id}" more then once`);
+		}
+		columnIds.push(column.id);
+
+		return {...column};
+	});
+
+	const requiredColumns = ['text', 'days'];
+	for (const column of requiredColumns) {
+		if (!columnIds.includes(column)) {
+			throw new TypeError(`The option "columns" does not contain the required column "${column}"`);
+		}
+	}
+
+	return newColumns;
+};
 
 export class Config {
 	public id: string;
-	public columns: Array<headerColumnType>;
-	public scale: ScaleType;
+	public columns: headerColumnType[];
+	public scale: scaleType;
 	public treeWidthPercentage: number;
 	public timelineCellWidth: number;
 	public lineHeight: number;
 	public scaleStart: Date;
 	public scaleEnd: Date;
-	public tasks: Array<internalTaskType>;
-	public links: Array<linkType>;
+	public tasks: internalTaskType[];
+	public links: linkType[];
 	public callbackTaskClick: callbackTaskClickType | null;
 	public callbackTaskDblClick: callbackTaskClickType | null;
 
@@ -37,24 +73,32 @@ export class Config {
 		this.callbackTaskDblClick = null;
 	}
 
+	/**
+	 * Validate and apply configuration options.
+	 *
+	 * @param options - The configuration options.
+	 */
 	public setConfig(options: optionsType): void {
-		// treeWidthPercentage
 		if (typeof options.treeWidthPercentage !== 'undefined') {
 			if (typeof options.treeWidthPercentage === 'number' && options.treeWidthPercentage >= 0 && options.treeWidthPercentage <= 100) {
 				this.treeWidthPercentage = options.treeWidthPercentage;
 			} else {
-				throw new TypeError(`The option "treeWidthPercentage" must be a number between 0 and 100: ${options.treeWidthPercentage}`);
+				throw new TypeError(`The option "treeWidthPercentage" must be a number between 0 and 100: ${String(options.treeWidthPercentage)}`);
 			}
 		}
 
-		// columns
 		if (typeof options.columns !== 'undefined') {
 			this.columns = getColumns(options.columns);
 		}
 	}
 
+	/**
+	 * Find the rendered root element.
+	 *
+	 * @returns the root element.
+	 */
 	public getRootElement(): Element {
-		const root = document.getElementById(this.id);
+		const root = document.querySelector(`[id="${this.id}"]`);
 		if (root === null) {
 			throw new Error(`The element with id "${this.id}" cannot be found`);
 		}
@@ -62,6 +106,12 @@ export class Config {
 		return root;
 	}
 
+	/**
+	 * Find exactly one descendant element by class name.
+	 *
+	 * @param className - The class name to find.
+	 * @returns the matching element.
+	 */
 	public getElementByClassName(className: string): Element {
 		const element = this.getRootElement().querySelector(`.${className}`);
 		if (element === null) {
@@ -71,62 +121,13 @@ export class Config {
 		return element;
 	}
 
+	/**
+	 * Find all descendant elements by class name.
+	 *
+	 * @param className - The class name to find.
+	 * @returns the matching elements.
+	 */
 	public getElementsByClassName(className: string): NodeListOf<Element> {
 		return this.getRootElement().querySelectorAll(`.${className}`);
 	}
-
-	/*
-	public getTask(id: number): internalTaskType {
-		const task = this.tasks.find(e => e.id === id);
-
-		if (typeof task === 'undefined') {
-			throw new Error(`Cannot find task with id "${id}"`);
-		}
-
-		return task;
-	}
-	*/
-}
-
-/*
-*	Get the default tree configuration
-*/
-function getDefaultTreeColumns(): Array<headerColumnType> {
-	return [
-		{
-			id: 'text',
-			title: 'Tasks',
-		},
-		{
-			id: 'days',
-			title: 'Days',
-			width: 60,
-		},
-	];
-}
-
-function getColumns(columns: Array<headerColumnType>): Array<headerColumnType> {
-	if (!Array.isArray(columns)) {
-		throw new TypeError('The option "columns" must be an array');
-	}
-
-	const columnIds: Array<string> = [];
-	const newColumns = columns.map(column => {
-		// make sure that the id is unique
-		if (columnIds.indexOf(column.id) !== -1) {
-			throw new TypeError(`The option columns uses the id "${column.id}" more then once`);
-		}
-		columnIds.push(column.id);
-
-		return Object.assign({}, column);
-	});
-
-	const requiredColumns = ['text', 'days'];
-	requiredColumns.forEach(column => {
-		if (columnIds.indexOf(column) === -1) {
-			throw new TypeError(`The option "columns" does not contain the required column "${column}"`);
-		}
-	});
-
-	return newColumns;
 }

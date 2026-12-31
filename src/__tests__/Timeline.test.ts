@@ -1,5 +1,6 @@
-import {Config} from '../config';
-import {Timeline} from '../components/Timeline';
+import {describe, expect, it} from 'vitest';
+import {Config} from '../config.js';
+import {Timeline} from '../components/Timeline.js';
 
 describe('the class Timeline', () => {
 	it('should generate the markup of the timeline layer', () => {
@@ -10,7 +11,7 @@ describe('the class Timeline', () => {
 		const timelineHeader = timeline.getHeader();
 		const timelineTable = timeline.getTable();
 
-		expect(timelineHeader).toMatch(/^<div class="gc_timeline_header_view".*<\/div>$/);
-		expect(timelineTable).toMatch(/^<div class="gc_timeline_table_view".*<\/div>$/);
+		expect(timelineHeader).toMatch(/^<div class="gc_timeline_header_view".*<\/div>$/u);
+		expect(timelineTable).toMatch(/^<div class="gc_timeline_table_view".*<\/div>$/u);
 	});
 });

@@ -1,4 +1,5 @@
-import {hasDuplicates} from '../util';
+import {describe, expect, it} from 'vitest';
+import {hasDuplicates} from '../util.js';
 
 describe('util', () => {
 	it('hasDuplicates should detect duplicates', () => {

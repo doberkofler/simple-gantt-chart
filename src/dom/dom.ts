@@ -1,83 +1,70 @@
-import {HtmlStyle, stylesType} from './HtmlStyle';
-import {HtmlAttributes, attributesType} from './HtmlAttributes';
+import {HtmlAttributes, type attributesType} from './HtmlAttributes.js';
+import {HtmlStyle, type stylesType} from './HtmlStyle.js';
 
 export type completeRectType = {
-	y: number,
-	x: number,
-	width: number,
-	height: number,
-	right: number,
-	bottom: number,
+	y: number;
+	x: number;
+	width: number;
+	height: number;
+	right: number;
+	bottom: number;
 };
 
-export function getElementByClassName(classNames: string): Element {
-	const elements = document.getElementsByClassName(classNames);
-	if (elements.length !== 1) {
-		throw new Error(`The selector "${classNames}" returns ${elements.length} instead of 1 element`);
+export type createElementOptions = {
+	classes?: string | string[];
+	styles?: HtmlStyle | stylesType;
+	content?: string;
+	attributes?: HtmlAttributes | attributesType;
+};
+
+/**
+ * Find exactly one element by class name.
+ *
+ * @param className - The class name to find.
+ * @returns the matching element.
+ */
+export const getElementByClassName = (className: string): Element => {
+	const elements = document.querySelectorAll(`.${className}`);
+	const [element] = elements;
+	if (elements.length !== 1 || element === undefined) {
+		throw new Error(`The selector "${className}" returns ${elements.length} instead of 1 element`);
 	}
 
-	return elements[0];
-}
+	return element;
+};
 
-export function getClientRect(element: HTMLElement): completeRectType {
-	/* istanbul ignore if */
-	if (typeof element.getBoundingClientRect !== 'function') {
-		throw new Error('Unsupported browser: getBoundingClientRect is missing on element');
-	}
-
+/**
+ * Read the client rectangle of an element in document coordinates.
+ *
+ * @param element - The element to measure.
+ * @returns the element rectangle.
+ */
+export const getClientRect = (element: HTMLElement): completeRectType => {
 	const box = element.getBoundingClientRect();
-	/* eslint-disable @typescript-eslint/strict-boolean-expressions, @typescript-eslint/no-unnecessary-condition */
-	const documentElement = document.documentElement || document.body.parentNode || document.body;
-	const scrollTop = window.pageYOffset || documentElement.scrollTop || document.body.scrollTop;
-	const scrollLeft = window.pageXOffset || documentElement.scrollLeft || document.body.scrollLeft;
-	const clientTop = documentElement.clientTop || document.body.clientTop || 0;
-	const clientLeft = documentElement.clientLeft || document.body.clientLeft || 0;
-	/* eslint-enable @typescript-eslint/strict-boolean-expressions, @typescript-eslint/no-unnecessary-condition */
+	const scrollTop = window.scrollY;
+	const scrollLeft = window.scrollX;
 
 	return {
-		y: Math.round(box.top + scrollTop - clientTop),
-		x: Math.round(box.left + scrollLeft - clientLeft),
+		y: Math.round(box.top + scrollTop),
+		x: Math.round(box.left + scrollLeft),
 		width: Math.round(element.offsetWidth),
 		height: Math.round(element.offsetHeight),
 		right: Math.round(document.body.offsetWidth - box.right),
-		bottom: Math.round(document.body.offsetHeight - box.bottom)
+		bottom: Math.round(document.body.offsetHeight - box.bottom),
 	};
-}
-
-/*
-export function addCustomEventListener(selector: string, event: string, handler: (event: Event) => void): void {
-	const rootElement = document.querySelector('body');
-	if (rootElement === null) {
-		throw new Error('Cannot find body');
-	}
-
-	//since the root element is set to be body for our current dealings
-	rootElement.addEventListener(event, event => {
-		let targetElement: Element|null = event.target as any; // TODO: something is wrong with the types here!!!
-		while (targetElement !== null) {
-			if (targetElement.matches(selector)) {
-				handler(event);
-				return;
-			}
-			targetElement = targetElement.parentElement;
-		}
-	}, true);
-}
-*/
+};
 
 /**
- *	Create a new DOM element container.
+ * Create a new DOM element container.
  *
- *	@param {Node} container - The parent node.
- *	@param {string} tag - The tag name.
- *	@param {string|Array<string>} [classes=[]] - The string in the class attribute.
- *	@param {HtmlStyle|stylesType} [styles={}] - The styles in the style attribute.
- *	@param {string} [content] - The content of the div.
- *	@param {HtmlAttributes|attributesType} [attributes={}] - The optional attributes.
- *	@returns {HTMLElement} - The html markup.
- *	@example const element = createElement(document, 'div', 'cell', {width: 0}, 'hello world', {id: 'id'});
+ * @param container - The parent node.
+ * @param tag - The tag name.
+ * @param options - The optional element classes, styles, content and attributes.
+ * @returns the created html element.
+ * @example const element = createElement(document, 'div', {classes: 'cell', styles: {width: 0}, content: 'hello world', attributes: {id: 'id'}});
  */
-export function createElement(container: Node, tag: string, classes: string|Array<string> = [], styles: HtmlStyle|stylesType = {}, content = '', attributes: HtmlAttributes|attributesType = {}): HTMLElement {
+export const createElement = (container: ParentNode, tag: string, options: createElementOptions = {}): HTMLElement => {
+	const {classes = [], styles = {}, content = '', attributes = {}} = options;
 	const htmlAttributes = new HtmlAttributes(attributes);
 	const htmlStyle = new HtmlStyle(styles).toString();
 
@@ -97,26 +84,12 @@ export function createElement(container: Node, tag: string, classes: string|Arra
 
 	// create the tag
 	const element = document.createElement(tag);
-	htmlAttributes.appyAttributes(element);
+	htmlAttributes.applyAttributes(element);
 
 	if (content.length > 0) {
 		element.innerHTML = content;
 	}
 
-	return container.appendChild(element);
-}
-
-/*
-export function createAnchor(container: Node, text: string, cb: (event: MouseEvent) => void): void {
-	const anchorElement = document.createElement('a');
-	const anchorText = document.createTextNode(text);
-	anchorElement.appendChild(anchorText);
-	anchorElement.setAttribute('href', '#');
-	container.appendChild(anchorElement);
-	anchorElement.addEventListener('click', event => {
-		event.preventDefault();
-		event.stopPropagation();
-		cb(event);
-	});
-}
-*/
+	container.append(element);
+	return element;
+};

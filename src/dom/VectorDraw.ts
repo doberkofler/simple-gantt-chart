@@ -1,90 +1,96 @@
 export type pointType = {
-	x: number,
-	y: number,
-}
+	x: number;
+	y: number;
+};
+
+export type directionType = 'left' | 'right' | 'up' | 'down';
 
 export type vectorType = {
-	x: number,
-	y: number,
-	direction: Direction,
-	size: number,
-}
+	x: number;
+	y: number;
+	direction: directionType;
+	size: number;
+};
 
-export const enum Direction {
-	left = 'left',
-	right = 'right',
-	up = 'up',
-	down = 'down',
-}
+export const Direction = {
+	left: 'left',
+	right: 'right',
+	up: 'up',
+	down: 'down',
+} as const satisfies Record<string, directionType>;
+
+const getDirection = (from: pointType, to: pointType): directionType => {
+	if (to.x < from.x) {
+		return Direction.left;
+	} else if (to.x > from.x) {
+		return Direction.right;
+	} else if (to.y > from.y) {
+		return Direction.down;
+	}
+	return Direction.up;
+};
 
 export class VectorDraw {
-	private _lastPosition: pointType;
-	private readonly _vectors: Array<vectorType>;
+	#lastPosition: pointType;
+	readonly #vectors: vectorType[];
 
 	public constructor(point: pointType) {
-		this._lastPosition = {...point};
-		this._vectors = [];
+		this.#lastPosition = {...point};
+		this.#vectors = [];
 	}
 
-	public getVectors(): Array<vectorType> {
-		return this._vectors;
+	public getVectors(): vectorType[] {
+		return this.#vectors;
 	}
 
 	public getLastPosition(): pointType {
-		return this._lastPosition;
+		return this.#lastPosition;
 	}
 
-	public addVector(direction: Direction, size: number): void {
-		let {x, y} = this._lastPosition;
+	public addVector(direction: directionType, size: number): void {
+		let {x, y} = this.#lastPosition;
 
 		switch (direction) {
-			case Direction.left:
+			case Direction.left: {
 				x -= size;
 				break;
+			}
 
-			case Direction.right:
+			case Direction.right: {
 				x += size;
 				break;
+			}
 
-			case Direction.up:
+			case Direction.up: {
 				y -= size;
 				break;
+			}
 
-			case Direction.down:
+			case Direction.down: {
 				y += size;
 				break;
+			}
 
-			default:
-				throw new TypeError(`Invalid direction "${direction}"`);
+			default: {
+				throw new TypeError(`Invalid direction "${String(direction)}"`);
+			}
 		}
 
 		this.addLineToPoint({x, y});
 	}
 
 	public addLineToPoint(point: pointType): void {
-		const from = this._lastPosition;
+		const from = this.#lastPosition;
 		const to = {...point};
-		const direction = VectorDraw._getDirection(from, to);
+		const direction = getDirection(from, to);
 
-		this._vectors.push({
+		this.#vectors.push({
 			x: from.x,
 			y: from.y,
 			direction,
 			size: Math.abs(direction === Direction.left || direction === Direction.right ? from.x - to.x : from.y - to.y),
 		});
 
-		this._lastPosition = to;
-	}
-
-	private static _getDirection(from: pointType, to: pointType): Direction {
-		if (to.x < from.x) {
-			return Direction.left;
-		} else if (to.x > from.x) {
-			return Direction.right;
-		} else if (to.y > from.y) {
-			return Direction.down;
-		} else {
-			return Direction.up;
-		}
+		this.#lastPosition = to;
 	}
 }

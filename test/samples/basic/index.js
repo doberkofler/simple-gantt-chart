@@ -19,4 +19,4 @@ gantt.setData([
 	{id: 16, text: 'Task #16', startDate: new Date('2018-01-17'), days: 1},
 ]);
 
-gantt.render(document.getElementById('gantt_here'));
+gantt.render(document.querySelector('#gantt_here'));

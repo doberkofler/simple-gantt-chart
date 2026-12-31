@@ -1,16 +1,19 @@
-<!DOCTYPE html>
-<head>
-	<meta http-equiv="Content-type" content="text/html; charset=utf-8">
-	<title>Gantt Chart Example</title>
-	<link rel="stylesheet" href="./node_modules/simple-gantt-chart/dist/index.css">
-	<style>
-		html {
-			font-family: Arial, Helvetica, sans-serif;
-			font-size: small;
-		}
-	</style>
-</head>
-<body>
-	<div id="gantt_here" style="position: absolute; top: 10px; left: 10px; width: 1000px; height: 500px;"></div>
-	<script src="./dist/index.js"></script>
-</body>
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<title>Gantt Chart Example</title>
+		<link rel="stylesheet" href="../../dist/index.css" />
+		<style>
+			html {
+				font-family: Arial, Helvetica, sans-serif;
+				font-size: small;
+			}
+		</style>
+	</head>
+	<body>
+		<div id="gantt_here" style="position: absolute; top: 10px; left: 10px; width: 1000px; height: 500px"></div>
+		<p id="status"></p>
+		<script type="module" src="/src/index.ts"></script>
+	</body>
+</html>

@@ -1,0 +1,36 @@
+import {describe, expect, it} from 'vitest';
+import {getOpenTag, getContainerOpen, getContainer} from '../dom/tags.js';
+
+describe('tags', () => {
+	it('getOpenTag', () => {
+		expect.hasAssertions();
+
+		expect(getOpenTag('div')).toBe('<div>');
+		expect(getOpenTag('div', {id: 'content', class: 'big'})).toBe('<div id="content" class="big">');
+	});
+
+	it('getContainerOpen', () => {
+		expect.hasAssertions();
+
+		expect(getContainerOpen([])).toBe('<div>');
+		expect(getContainerOpen([], {})).toBe('<div>');
+		expect(getContainerOpen('big', {color: 'red', top: 0}, {id: 'content'})).toBe('<div id="content" class="big" style="color:red;top:0;">');
+		expect(getContainerOpen(['big', 'small'], {color: 'red', top: 0}, {id: 'content'})).toBe('<div id="content" class="big small" style="color:red;top:0;">');
+
+		expect(() => {
+			getContainerOpen(['big', 'small'], {color: 'red', top: 0}, {class: ''});
+		}).toThrow('The parameter "attributes" cannot contain a "class" or "style" attribute');
+		expect(() => {
+			getContainerOpen(['big', 'small'], {color: 'red', top: 0}, {style: ''});
+		}).toThrow('The parameter "attributes" cannot contain a "class" or "style" attribute');
+	});
+
+	it('getContainer', () => {
+		expect.hasAssertions();
+
+		expect(getContainer([])).toBe('<div></div>');
+		expect(getContainer(['big', 'small'], {color: 'red', top: 0}, 'text', {id: 'content'})).toBe(
+			'<div id="content" class="big small" style="color:red;top:0;">text</div>',
+		);
+	});
+});

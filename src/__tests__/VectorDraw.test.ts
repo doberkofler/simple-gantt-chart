@@ -1,4 +1,5 @@
-import {VectorDraw, Direction} from '../dom/VectorDraw';
+import {describe, expect, it} from 'vitest';
+import {Direction, VectorDraw, type directionType} from '../dom/VectorDraw.js';
 
 describe('the class VectorDraw', () => {
 	it('should draw a rectangle with points', () => {
@@ -23,7 +24,9 @@ describe('the class VectorDraw', () => {
 		expect.hasAssertions();
 
 		const vectorDraw = new VectorDraw({x: 10, y: 10});
-		expect(() => vectorDraw.addVector('center' as unknown as Direction, 10)).toThrow('Invalid direction "center"');
+		expect(() => {
+			vectorDraw.addVector('center' as unknown as directionType, 10);
+		}).toThrow('Invalid direction "center"');
 	});
 
 	it('should draw a rectangle with vectors', () => {

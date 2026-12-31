@@ -9,7 +9,7 @@
 
 [![NPM version](https://img.shields.io/npm/v/simple-gantt-chart.svg)](https://www.npmjs.com/package/simple-gantt-chart)
 [![Downloads](https://img.shields.io/npm/dm/simple-gantt-chart.svg)](https://www.npmjs.com/package/simple-gantt-chart)
-[![Linux Build](https://travis-ci.org/doberkofler/simple-gantt-chart.svg?branch=master)](https://travis-ci.org/doberkofler/simple-gantt-chart)
+[![CI](https://github.com/doberkofler/simple-gantt-chart/actions/workflows/ci.yml/badge.svg)](https://github.com/doberkofler/simple-gantt-chart/actions/workflows/ci.yml)
 
 # Simple Gantt Chart
 
@@ -73,6 +73,15 @@ import {GanttChart} from 'simple-gantt-chart'
 </body>
 ```
 
+
+# Development
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the pnpm, Oxlint, Oxfmt, Vitest, and build workflow.
+
+```bash
+pnpm install
+pnpm run verify
+```
 
 # Release History
 

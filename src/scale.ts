@@ -1,28 +1,19 @@
-import differenceInCalendarDays from 'date-fns/differenceInCalendarDays';
-import format from 'date-fns/format';
-import {getDateWitoutTime} from './date';
-import addDays from 'date-fns/addDays';
+import {addDays, differenceInCalendarDays, format} from 'date-fns';
+import {getDateWitoutTime} from './date.js';
 
-export const enum ScaleType {
-	day = 'day',
-}
+export type scaleType = 'day';
+
+export const ScaleType = {
+	day: 'day',
+} as const satisfies Record<string, scaleType>;
 
 export type scaleCellType = {
-	day: Date,
-	dayAsString: string,
-	left: number,
+	day: Date;
+	dayAsString: string;
+	left: number;
 };
 
-export function getTimelineScale(scale: ScaleType, cellWidth: number, startDate: Date, endDate: Date): Array<scaleCellType> {
-	switch (scale) {
-		case 'day':
-			return getScaleDay(cellWidth, startDate, endDate);
-		default:
-			throw new TypeError(`Invalid scale "${scale}"`);
-	}
-}
-
-function getScaleDay(cellWidth: number, startDate: Date, endDate: Date): Array<scaleCellType> {
+const getScaleDay = (cellWidth: number, startDate: Date, endDate: Date): scaleCellType[] => {
 	if (endDate < startDate) {
 		throw new Error('Invalid date range');
 	}
@@ -36,7 +27,7 @@ function getScaleDay(cellWidth: number, startDate: Date, endDate: Date): Array<s
 		endDateWithoutTime = addDays(endDateWithoutTime, 31 - numberOfDays);
 	}
 
-	const days: Array<scaleCellType> = [];
+	const days: scaleCellType[] = [];
 	let left = 0;
 	for (let day = new Date(startDateWithoutTime); day <= endDateWithoutTime; day = addDays(day, 1)) {
 		days.push({
@@ -48,4 +39,24 @@ function getScaleDay(cellWidth: number, startDate: Date, endDate: Date): Array<s
 	}
 
 	return days;
-}
+};
+
+/**
+ * Build the timeline scale cells.
+ *
+ * @param scale - The scale type.
+ * @param cellWidth - The width of one timeline cell.
+ * @param startDate - The first date on the scale.
+ * @param endDate - The last date on the scale.
+ * @returns the scale cells.
+ */
+export const getTimelineScale = (scale: string, cellWidth: number, startDate: Date, endDate: Date): scaleCellType[] => {
+	switch (scale) {
+		case ScaleType.day: {
+			return getScaleDay(cellWidth, startDate, endDate);
+		}
+		default: {
+			throw new TypeError(`Invalid scale "${scale}"`);
+		}
+	}
+};

@@ -1,0 +1,5 @@
+minimumReleaseAge: 1440
+
+permissions:
+  tsdown:
+    skills: false

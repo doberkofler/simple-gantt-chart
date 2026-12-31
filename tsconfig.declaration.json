@@ -1,12 +1,12 @@
 {
-  "extends": "./tsconfig_base",
-  "compilerOptions": {
-    "noEmit": false,
-    "declaration": true,
-    "emitDeclarationOnly": true,
-    "declarationDir": "./temp"
-  },
-  "files": [
-    "./src/index.ts"
-  ]
+	"extends": "./tsconfig.json",
+	"compilerOptions": {
+		"noEmit": false,
+		"declaration": true,
+		"emitDeclarationOnly": true,
+		"rootDir": "src",
+		"outDir": "dist"
+	},
+	"include": ["src/index.ts"],
+	"exclude": []
 }

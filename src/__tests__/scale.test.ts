@@ -1,4 +1,5 @@
-import {getTimelineScale, ScaleType} from '../scale';
+import {describe, expect, it} from 'vitest';
+import {getTimelineScale, ScaleType} from '../scale.js';
 
 describe('scale', () => {
 	it('getTimelineScale(day) should return a daily scale', () => {
@@ -20,14 +21,14 @@ describe('scale', () => {
 			dayAsString: '11. Jan',
 			left: cellWidth,
 		});
-		expect(scale[scale.length - 1]).toStrictEqual({
+		expect(scale.at(-1)).toStrictEqual({
 			day: new Date(2020, 1, 10),
 			dayAsString: '10. Feb',
 			left: cellWidth * (32 - 1),
 		});
 	});
 
-	it('getTimelineScale(day) should return not return less than 31 days', () => {
+	it('getTimelineScale(day) should not return less than 31 days', () => {
 		expect.hasAssertions();
 
 		const startDate = new Date(2020, 0, 10); // 10-JAN-2020
@@ -52,6 +53,6 @@ describe('scale', () => {
 		const startDate = new Date(2020, 0, 10); // 10-JAN-2020
 		const endDate = new Date(2020, 0, 11); // 11-JAN-2020
 
-		expect(() => getTimelineScale('month' as unknown as ScaleType, 100, startDate, endDate)).toThrow('Invalid scale "month"');
+		expect(() => getTimelineScale('month', 100, startDate, endDate)).toThrow('Invalid scale "month"');
 	});
 });

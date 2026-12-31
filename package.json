@@ -1,74 +1,77 @@
 {
-  "name": "simple-gantt-chart",
-  "version": "0.0.5",
-  "author": "Dieter Oberkofler <dieter.oberkofler@gmail.com>",
-  "license": "MIT",
-  "description": "DEPRECATED — please use gantt-renderer instead. Very simple vanilla JavaScript library for displaying projects as Gantt Charts.",
-  "keywords": [
-    "simple-gantt-chart",
-    "gantt chart",
-    "gantt-chart",
-    "gantt",
-    "chart",
-    "html",
-    "javascript",
-    "typescript"
-  ],
-  "homepage": "https://github.com/doberkofler/simple-gantt-chart",
-  "engines": {
-    "node": ">=10"
-  },
-  "maintainers": [
-    {
-      "name": "Dieter Oberkofler",
-      "email": "dieter.oberkofler@gmail.com"
-    }
-  ],
-  "bugs": {
-    "url": "https://github.com/doberkofler/simple-gantt-chart/issues"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git://github.com/doberkofler/simple-gantt-chart.git"
-  },
-  "scripts": {
-    "lint": "eslint --report-unused-disable-directives \"./src/**/*.ts\" && tsc --noEmit --project ./tsconfig.json && stylelint \"src/**/*.css\"",
-    "build": "rimraf dist && webpack --progress --mode=production",
-    "generate-types": "tsc --project ./tsconfig.declaration.json",
-    "watch": "webpack --watch --progress --mode=development",
-    "create-package": "npm run lint && npm run build && npm pack",
-    "test": "jest --coverage",
-    "rebuild": "npm run lint && npm run build && npm test"
-  },
-  "main": "./dist/index.js",
-  "types": "./dist/index.d.ts",
-  "devDependencies": {
-    "@types/jest": "^25.1.4",
-    "@types/uuid": "^7.0.2",
-    "@typescript-eslint/eslint-plugin": "^2.26.0",
-    "@typescript-eslint/parser": "^2.26.0",
-    "copy-webpack-plugin": "^5.1.1",
-    "date-fns": "^2.11.1",
-    "eslint": "^6.8.0",
-    "eslint-import-resolver-ts": "^0.4.2",
-    "eslint-import-resolver-webpack": "^0.12.1",
-    "eslint-plugin-import": "^2.20.2",
-    "eslint-plugin-jest": "^23.8.2",
-    "eslint-plugin-jsdoc": "^22.1.0",
-    "eslint-plugin-promise": "^4.2.1",
-    "ifdef-loader": "^2.1.5",
-    "jest": "^25.2.4",
-    "rimraf": "^3.0.2",
-    "scrollbar-size": "^2.1.0",
-    "stylelint": "^13.2.1",
-    "stylelint-config-standard": "^20.0.0",
-    "terser-webpack-plugin": "^2.3.5",
-    "ts-jest": "^25.3.0",
-    "ts-loader": "^6.2.2",
-    "tslib": "^1.11.1",
-    "typescript": "^3.8.3",
-    "uuid": "^7.0.3",
-    "webpack": "^4.42.1",
-    "webpack-cli": "^3.3.11"
-  }
+	"name": "simple-gantt-chart",
+	"version": "0.0.5",
+	"description": "DEPRECATED — please use gantt-renderer instead. Very simple vanilla JavaScript library for displaying projects as Gantt Charts.",
+	"keywords": [
+		"chart",
+		"gantt",
+		"gantt chart",
+		"gantt-chart",
+		"html",
+		"javascript",
+		"simple-gantt-chart",
+		"typescript"
+	],
+	"homepage": "https://github.com/doberkofler/simple-gantt-chart",
+	"bugs": {
+		"url": "https://github.com/doberkofler/simple-gantt-chart/issues"
+	},
+	"license": "MIT",
+	"author": "Dieter Oberkofler <dieter.oberkofler@gmail.com>",
+	"maintainers": [
+		{
+			"name": "Dieter Oberkofler",
+			"email": "dieter.oberkofler@gmail.com"
+		}
+	],
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/doberkofler/simple-gantt-chart.git"
+	},
+	"files": [
+		"dist",
+		"examples",
+		"CHANGELOG.md",
+		"LICENSE"
+	],
+	"type": "module",
+	"main": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"scripts": {
+		"typecheck": "tsc --noEmit && tsc -p tsconfig.test.json && tsc -p examples/typescript/tsconfig.json",
+		"lint": "oxlint",
+		"lint:css": "stylelint \"src/**/*.css\"",
+		"format": "oxfmt --write",
+		"format:check": "oxfmt --check",
+		"knip": "knip",
+		"build": "tsdown && tsc -p tsconfig.declaration.json",
+		"generate-types": "tsc -p tsconfig.declaration.json",
+		"watch": "tsdown --watch",
+		"test": "vitest run",
+		"test:coverage": "vitest run --coverage",
+		"verify": "pnpm run typecheck && pnpm run lint && pnpm run lint:css && pnpm run knip && pnpm run format:check && pnpm run build && pnpm run test:coverage",
+		"create-package": "pnpm run verify && pnpm pack",
+		"rebuild": "pnpm run verify"
+	},
+	"devDependencies": {
+		"@types/node": "26.6.12",
+		"@vitest/coverage-v8": "5.1.2",
+		"date-fns": "4.4.0",
+		"eslint-plugin-regexp": "3.3.3",
+		"jsdom": "31.3.0",
+		"knip": "6.59.0",
+		"oxfmt": "0.85.0",
+		"oxlint": "1.100.0",
+		"oxlint-tsgolint": "7.1.2000",
+		"scrollbar-size": "2.1.0",
+		"stylelint": "18.3.0",
+		"stylelint-config-standard": "41.1.0",
+		"tsdown": "0.23.13",
+		"typescript": "7.1.2",
+		"uuid": "14.0.3",
+		"vitest": "5.1.2"
+	},
+	"engines": {
+		"node": ">=26"
+	}
 }

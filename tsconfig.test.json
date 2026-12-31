@@ -1,0 +1,8 @@
+{
+	"extends": "./tsconfig.json",
+	"compilerOptions": {
+		"types": ["node", "vitest/globals"]
+	},
+	"include": ["src/**/*.ts", "oxc.config.ts", "oxlint.config.ts", "oxfmt.config.ts", "knip.config.ts", "vitest.config.ts", "tsdown.config.ts"],
+	"exclude": []
+}

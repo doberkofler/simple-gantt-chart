@@ -1,5 +1,6 @@
-import {getDateWitoutTime} from '../date';
-import differenceInCalendarDays from 'date-fns/differenceInCalendarDays';
+import {describe, expect, it} from 'vitest';
+import {getDateWitoutTime} from '../date.js';
+import {differenceInCalendarDays} from 'date-fns';
 
 describe('date', () => {
 	it('getDateWitoutTime should set the time components to 0', () => {

@@ -1,85 +1,52 @@
-import {Config} from '../config';
-import {classNames} from '../classNames';
-import {getContainer} from '../dom/tags';
-import {headerColumnType} from '../index';
-import {internalTaskType} from '../internalTypes';
+import {classNames} from '../classNames.js';
+import {type Config} from '../config.js';
+import {getContainer} from '../dom/tags.js';
+import {type internalTaskType} from '../internalTypes.js';
+import {type headerColumnType} from '../publicTypes.js';
 
-export class Tree {
-	private readonly _config: Config;
-	private readonly _width: number;
-	private readonly _header: Array<headerColumnType>;
+type sizedColumnType = headerColumnType & {width: number};
 
-	public constructor(config: Config, width: number) {
-		this._config = config;
-		this._width = width;
-		this._header = calculateHeaderColumnSizes(config.columns, width);
+const calculateHeaderColumnSizes = (columns: headerColumnType[], headerWidth: number): sizedColumnType[] => {
+	const allocatedWidth = columns.reduce((total, curr) => (typeof curr.width === 'number' ? total + curr.width : total), 0);
+	const numberOfColumnsWithoutWidth = columns.filter((column) => typeof column.width !== 'number').length;
+	const withOfUnspecifiedColumn = numberOfColumnsWithoutWidth === 0 ? 0 : Math.round((headerWidth - allocatedWidth) / numberOfColumnsWithoutWidth);
+
+	return columns.map((column) => ({
+		title: column.title,
+		id: column.id,
+		width: typeof column.width === 'number' ? column.width : withOfUnspecifiedColumn,
+	}));
+};
+
+const getTaskCellContent = (task: internalTaskType, columnId: string): string => {
+	switch (columnId) {
+		case 'text': {
+			return task.text;
+		}
+
+		case 'days': {
+			return task.days.toString();
+		}
+
+		case 'id': {
+			return task.id.toString();
+		}
+
+		case 'startDate': {
+			return task.startDate.toString();
+		}
+
+		case 'endDate': {
+			return task.endDate.toString();
+		}
+
+		default: {
+			return '';
+		}
 	}
+};
 
-	public getHeader(): string {
-		const styles = {
-			'box-sizing': 'border-box',
-			'width': `${this._width}px`,
-			'display': 'flex',
-			'flex-direction': 'row'
-		};
-		const content = getHeaderRow(this._header, this._config.lineHeight);
-
-		return getContainer(classNames.treeHeaderView, styles, content);
-	}
-
-	public getTable(): string {
-		const content = this._config.tasks.map(task => getTableRow(task, this._header, this._config.lineHeight)).join('');
-
-		return getContainer(classNames.treeTableView, {
-			'box-sizing': 'border-box',
-			'width': `${this._width}px`
-		}, content);
-	}
-}
-
-function getHeaderRow(header: Array<headerColumnType>, lineHeight: number): string {
-	const content = header.map((column, colIndex) => getHeaderCell(column, colIndex === 0, colIndex === header.length - 1)).join('');
-
-	return getContainer(classNames.treeHeaderRow, {
-		'height': `${lineHeight}px`,
-		'box-sizing': 'border-box',
-		'display': 'flex',
-		'flex-direction': 'row',
-	}, content);
-}
-
-function getHeaderCell(column: headerColumnType, firstCell: boolean, lastCell: boolean): string {
-	const classes = [classNames.treeHeaderCell, classNames.borderBottom];
-	if (!firstCell) {
-		classes.push(classNames.borderLeft);
-	}
-	if (lastCell) {
-		classes.push(classNames.borderRightWide);
-	}
-
-	return getContainer(classes, {
-		'height': 'inherit',
-		'width': `${column.width}px`,
-		'min-width': `${column.width}px`,
-		'box-sizing': 'border-box',
-	}, column.title);
-}
-
-function getTableRow(task: internalTaskType, columns: Array<headerColumnType>, lineHeight: number): string {
-	const content = columns.map((column, colIndex) => getTableCell(task, column, colIndex === 0, colIndex === columns.length - 1)).join('');
-
-	return getContainer([classNames.treeTableRow, classNames.borderBottom], {
-		'height': `${lineHeight}px`,
-		'width': 'inherit',
-		'box-sizing': 'border-box',
-		'display': 'flex',
-		'flex-direction': 'row',
-	}, content, {
-		'data-taskid': task.id,
-	});
-}
-
-function getTableCell(task: internalTaskType, column: headerColumnType, firstCell: boolean, lastCell: boolean): string {
+const getTableCell = (task: internalTaskType, column: sizedColumnType, firstCell: boolean, lastCell: boolean): string => {
 	const classes = [classNames.treeTableCell];
 	if (!firstCell) {
 		classes.push(classNames.borderLeft);
@@ -88,31 +55,111 @@ function getTableCell(task: internalTaskType, column: headerColumnType, firstCel
 		classes.push(classNames.borderRightWide);
 	}
 
-	const content = (task as unknown as {[key: string]: string})[column.id];
+	const content = getTaskCellContent(task, column.id);
 
-	return getContainer(classes, {
-		'height': 'inherit',
-		'width': `${column.width}px`,
-		'box-sizing': 'border-box',
-	}, content, {
-		'data-columnid': column.id,
-		'data-taskid': task.id,
-	});
-}
+	return getContainer(
+		classes,
+		{
+			height: 'inherit',
+			width: `${column.width}px`,
+			'box-sizing': 'border-box',
+		},
+		content,
+		{
+			'data-columnid': column.id,
+			'data-taskid': task.id,
+		},
+	);
+};
 
-function calculateHeaderColumnSizes(columns: Array<headerColumnType>, headerWidth: number): Array<headerColumnType> {
-	const allocatedWidth = columns.reduce((prev, curr) => {
-		if (typeof curr.width === 'number') {
-			prev += curr.width;
-		}
-		return prev;
-	}, 0);
-	const numberOfColumnsWithoutWidth = columns.filter(column => typeof column.width !== 'number').length;
-	const withOfUnspecifiedColumn = Math.round((headerWidth - allocatedWidth) / numberOfColumnsWithoutWidth);
+const getTableRow = (task: internalTaskType, columns: sizedColumnType[], lineHeight: number): string => {
+	const content = columns.map((column, colIndex) => getTableCell(task, column, colIndex === 0, colIndex === columns.length - 1)).join('');
 
-	return columns.map(column => ({
-		title: column.title,
-		id: column.id,
-		width: typeof column.width === 'number' ? column.width : withOfUnspecifiedColumn,
-	}));
+	return getContainer(
+		[classNames.treeTableRow, classNames.borderBottom],
+		{
+			height: `${lineHeight}px`,
+			width: 'inherit',
+			'box-sizing': 'border-box',
+			display: 'flex',
+			'flex-direction': 'row',
+		},
+		content,
+		{
+			'data-taskid': task.id,
+		},
+	);
+};
+
+const getHeaderCell = (column: sizedColumnType, firstCell: boolean, lastCell: boolean): string => {
+	const classes = [classNames.treeHeaderCell, classNames.borderBottom];
+	if (!firstCell) {
+		classes.push(classNames.borderLeft);
+	}
+	if (lastCell) {
+		classes.push(classNames.borderRightWide);
+	}
+
+	return getContainer(
+		classes,
+		{
+			height: 'inherit',
+			width: `${column.width}px`,
+			'min-width': `${column.width}px`,
+			'box-sizing': 'border-box',
+		},
+		column.title,
+	);
+};
+
+const getHeaderRow = (header: sizedColumnType[], lineHeight: number): string => {
+	const content = header.map((column, colIndex) => getHeaderCell(column, colIndex === 0, colIndex === header.length - 1)).join('');
+
+	return getContainer(
+		classNames.treeHeaderRow,
+		{
+			height: `${lineHeight}px`,
+			'box-sizing': 'border-box',
+			display: 'flex',
+			'flex-direction': 'row',
+		},
+		content,
+	);
+};
+
+export class Tree {
+	readonly #config: Config;
+	readonly #width: number;
+	readonly #header: sizedColumnType[];
+
+	public constructor(config: Config, width: number) {
+		this.#config = config;
+		this.#width = width;
+		this.#header = calculateHeaderColumnSizes(config.columns, width);
+	}
+
+	public getHeader(): string {
+		const styles = {
+			'box-sizing': 'border-box',
+			width: `${this.#width}px`,
+			display: 'flex',
+			'flex-direction': 'row',
+		};
+		const content = getHeaderRow(this.#header, this.#config.lineHeight);
+
+		return getContainer(classNames.treeHeaderView, styles, content);
+	}
+
+	public getTable(): string {
+		const content = this.#config.tasks.map((task) => getTableRow(task, this.#header, this.#config.lineHeight)).join('');
+
+		return getContainer(
+			classNames.treeTableView,
+			{
+				'box-sizing': 'border-box',
+				width: `${this.#width}px`,
+			},
+			content,
+		);
+	}
 }
