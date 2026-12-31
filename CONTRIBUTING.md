@@ -27,6 +27,8 @@ than `pnpm-lock.yaml`.
 - `pnpm run test:coverage` - Run unit tests with coverage thresholds.
 - `pnpm run generate-types` - Emit declaration files to `dist/`.
 - `pnpm run create-package` - Verify and create a package tarball with `pnpm pack`.
+- `pnpm run example:dev` - Run the TypeScript Vite example locally.
+- `pnpm run example:build` - Build the TypeScript Vite example.
 
 ## Tooling
 
@@ -35,7 +37,9 @@ than `pnpm-lock.yaml`.
   the shared baseline; `oxlint.config.ts` holds project overrides).
 - Oxfmt owns formatting (`oxfmt.config.ts`).
 - Stylelint owns CSS linting.
-- tsdown bundles the UMD library; `tsc -p tsconfig.declaration.json` emits declarations.
+- tsdown bundles the UMD library and generates `dist/package.json`;
+  `tsc -p tsconfig.declaration.json` emits declarations.
+- Vite builds the TypeScript example from the local library sources.
 - Vitest with jsdom runs the unit tests and V8 coverage.
 
 ## Verification
@@ -51,8 +55,6 @@ GitHub Actions in `.github/workflows/ci.yml`.
 
 ## Examples
 
-The examples are standalone consumers of the published package:
-
 - `examples/helloworld/index.html` loads the built UMD bundle and CSS from `dist/`.
-- `examples/typescript` is a Vite + TypeScript example. Install its dependencies inside
-  that directory before running its build or dev script.
+- `examples/typescript` is a Vite + TypeScript example using the local library source.
+  Run it with `pnpm run example:dev` or build it with `pnpm run example:build`.

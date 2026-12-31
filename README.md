@@ -1,29 +1,26 @@
-# DEPRECATED
-
-**This package is no longer maintained. Please use [gantt-renderer](https://github.com/doberkofler/gantt-renderer) instead.**
-
-- Repository: https://github.com/doberkofler/gantt-renderer
-- npm: https://www.npmjs.com/package/gantt-renderer
-
----
-
-[![NPM version](https://img.shields.io/npm/v/simple-gantt-chart.svg)](https://www.npmjs.com/package/simple-gantt-chart)
-[![Downloads](https://img.shields.io/npm/dm/simple-gantt-chart.svg)](https://www.npmjs.com/package/simple-gantt-chart)
+[![npm version](https://img.shields.io/npm/v/simple-gantt-chart.svg)](https://www.npmjs.com/package/simple-gantt-chart)
 [![CI](https://github.com/doberkofler/simple-gantt-chart/actions/workflows/ci.yml/badge.svg)](https://github.com/doberkofler/simple-gantt-chart/actions/workflows/ci.yml)
 
 # Simple Gantt Chart
 
-Very simple vanilla JavaScript library for displaying projects as Gantt Charts.
+Lightweight vanilla JavaScript library for displaying projects as Gantt charts.
 
+For larger, interactive planning applications, see
+[gantt-renderer](https://github.com/doberkofler/gantt-renderer). It offers a richer
+TypeScript API, tree hierarchies, interaction hooks, and multiple timeline scales.
 
 # Install
 
-npm i simple-gantt-chart
+The package is currently unpublished. Once republished, install it with pnpm:
+
+```bash
+pnpm add simple-gantt-chart
+```
 
 
 # Usage
 
-You can use this library as a script tag or you can import it as a npm module.
+You can use this library as a script tag or import it as an ES module.
 
 ## CommonJS
 

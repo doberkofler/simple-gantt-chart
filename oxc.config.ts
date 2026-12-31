@@ -16,6 +16,7 @@ const commonIgnore = [
 	'**/.*',
 	'node_modules/**',
 	'dist/**',
+	'examples/typescript/dist/**',
 	'build/**',
 	'coverage/**',
 	'temp/**',

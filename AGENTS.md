@@ -8,8 +8,10 @@ file and TypeScript declarations.
 
 ```bash
 pnpm install
-pnpm run verify          # typecheck, Oxlint, Stylelint, Knip, Oxfmt, build, Vitest coverage
-pnpm run build           # dist/index.js, dist/index.css, dist/index.d.ts, dist/index.js.map
+pnpm run verify          # typecheck, Oxlint, Stylelint, Knip, Oxfmt, build, example build, Vitest coverage
+pnpm run build           # dist/index.js, dist/index.css, dist/index.d.ts, dist/index.js.map, dist/package.json
+pnpm run example:dev     # serve the TypeScript Vite example
+pnpm run example:build   # build the TypeScript Vite example
 pnpm run test
 pnpm run test:coverage
 pnpm run lint
@@ -30,8 +32,9 @@ repository development.
 - `src/index.ts` exports `GanttChart` and the public TypeScript types. Runtime
   dependencies (`date-fns`, `scrollbar-size`, `uuid`) are bundled into `dist/index.js`;
   the published package has no runtime dependencies.
-- `dist/package.json` marks the built output as CommonJS so `require('simple-gantt-chart')`
-  and script-tag usage keep working while the repository uses ESM tooling.
+- The build generates `dist/package.json` to mark the built output as CommonJS so
+  `require('simple-gantt-chart')` and script-tag usage keep working while the repository
+  uses ESM tooling.
 
 ## Code style
 

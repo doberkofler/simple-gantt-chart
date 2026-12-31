@@ -1,7 +1,7 @@
 {
 	"name": "simple-gantt-chart",
 	"version": "0.0.5",
-	"description": "DEPRECATED — please use gantt-renderer instead. Very simple vanilla JavaScript library for displaying projects as Gantt Charts.",
+	"description": "Lightweight vanilla JavaScript library for displaying projects as Gantt charts.",
 	"keywords": [
 		"chart",
 		"gantt",
@@ -49,7 +49,9 @@
 		"watch": "tsdown --watch",
 		"test": "vitest run",
 		"test:coverage": "vitest run --coverage",
-		"verify": "pnpm run typecheck && pnpm run lint && pnpm run lint:css && pnpm run knip && pnpm run format:check && pnpm run build && pnpm run test:coverage",
+		"example:dev": "vite --config examples/typescript/vite.config.ts",
+		"example:build": "vite build --config examples/typescript/vite.config.ts",
+		"verify": "pnpm run typecheck && pnpm run lint && pnpm run lint:css && pnpm run knip && pnpm run format:check && pnpm run build && pnpm run example:build && pnpm run test:coverage",
 		"create-package": "pnpm run verify && pnpm pack",
 		"rebuild": "pnpm run verify"
 	},
@@ -69,9 +71,11 @@
 		"tsdown": "0.23.13",
 		"typescript": "7.1.2",
 		"uuid": "14.0.3",
+		"vite": "8.4.6",
 		"vitest": "5.1.2"
 	},
 	"engines": {
 		"node": ">=26"
-	}
+	},
+	"packageManager": "pnpm@12.31.0"
 }
